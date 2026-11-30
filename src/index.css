@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Midnight navy base. Depth comes from paired shadows plus a slightly lighter slate-blue surface. */
+  --base: #0a1224;
+  --surface-hi: #1b2c52;
+  --surface-lo: #101b36;
+  --well: #070e1f;
+  --sh-dark: rgba(1, 4, 14, 0.72);
+  --sh-light: rgba(130, 170, 255, 0.075);
+  --edge: rgba(160, 195, 255, 0.09);
+  --focus: rgba(125, 178, 255, 0.85);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --o-lg: 10px;
+  --b-lg: 26px;
+  --o-md: 5px;
+  --b-md: 13px;
+  --o-in: 4px;
+  --b-in: 10px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --o-lg: 7px;
+    --b-lg: 18px;
+    --o-md: 4px;
+    --b-md: 10px;
+    --o-in: 3px;
+    --b-in: 8px;
+  }
+}
+
+html {
+  background: var(--base);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  color: #f5f8ff;
+  background: var(--base);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(47, 123, 255, 0.5);
+}
+
+.display {
+  font-family: 'Space Grotesk Variable', 'DM Sans Variable', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.text-gradient {
+  background: linear-gradient(95deg, #7db2ff 0%, #4fd8f5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Ambient background: two soft colour fields that drift slowly. */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora::before,
+.aurora::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  animation: drift 22s ease-in-out infinite;
+}
+.aurora::before {
+  width: min(60vw, 720px);
+  height: min(60vw, 720px);
+  top: -22%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(47, 123, 255, 0.34), transparent 68%);
+}
+.aurora::after {
+  width: min(50vw, 600px);
+  height: min(50vw, 600px);
+  bottom: -18%;
+  left: -14%;
+  background: radial-gradient(circle, rgba(79, 216, 245, 0.16), transparent 68%);
+  animation-delay: -11s;
+}
+
+@layer components {
+  /* Raised: large cards. */
+  .neu-raised {
+    background: linear-gradient(150deg, var(--surface-hi), var(--surface-lo));
+    box-shadow:
+      var(--o-lg) var(--o-lg) var(--b-lg) var(--sh-dark),
+      calc(var(--o-lg) * -0.7) calc(var(--o-lg) * -0.7) var(--b-lg) var(--sh-light),
+      inset 1px 1px 0 var(--edge);
+  }
+
+  /* Raised, small: secondary buttons, chips, icon plates. */
+  .neu-raised-sm {
+    background: linear-gradient(150deg, #213560, #14223f);
+    box-shadow:
+      var(--o-md) var(--o-md) var(--b-md) var(--sh-dark),
+      calc(var(--o-md) * -0.7) calc(var(--o-md) * -0.7) var(--b-md) var(--sh-light),
+      inset 1px 1px 0 var(--edge);
+  }
+
+  /* Inset: wells, grouped rows, notices. */
+  .neu-inset {
+    background: var(--well);
+    box-shadow:
+      inset var(--o-in) var(--o-in) var(--b-in) var(--sh-dark),
+      inset calc(var(--o-in) * -0.7) calc(var(--o-in) * -0.7) var(--b-in) var(--sh-light);
+  }
+
+  .neu-inset-sm {
+    background: var(--well);
+    box-shadow:
+      inset 2px 2px 5px var(--sh-dark),
+      inset -2px -2px 5px var(--sh-light);
+  }
+
+  /* Inputs: an inset well whose focus ring fades in without losing depth. */
+  .neu-field {
+    background: var(--well);
+    box-shadow:
+      inset var(--o-in) var(--o-in) var(--b-in) var(--sh-dark),
+      inset calc(var(--o-in) * -0.7) calc(var(--o-in) * -0.7) var(--b-in) var(--sh-light),
+      0 0 0 0 rgba(125, 178, 255, 0);
+    transition:
+      box-shadow 0.28s var(--ease-out),
+      background-color 0.28s ease;
+  }
+  .neu-field:hover:not(:focus) {
+    background: #091226;
+  }
+  .neu-field:focus {
+    outline: none;
+    background: #0a1428;
+    box-shadow:
+      inset var(--o-in) var(--o-in) var(--b-in) var(--sh-dark),
+      inset calc(var(--o-in) * -0.7) calc(var(--o-in) * -0.7) var(--b-in) var(--sh-light),
+      0 0 0 2px var(--focus),
+      0 0 22px rgba(47, 123, 255, 0.28);
+  }
+  .neu-field[aria-invalid='true'] {
+    box-shadow:
+      inset var(--o-in) var(--o-in) var(--b-in) var(--sh-dark),
+      inset calc(var(--o-in) * -0.7) calc(var(--o-in) * -0.7) var(--b-in) var(--sh-light),
+      0 0 0 2px rgba(255, 107, 129, 0.65);
+  }
+
+  /* Primary action: the only strongly saturated surface on screen. */
+  .neu-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(135deg, #356fee 0%, #2a63e6 50%, #1d52d4 100%);
+    box-shadow:
+      var(--o-md) var(--o-md) var(--b-md) var(--sh-dark),
+      0 10px 28px -8px rgba(47, 123, 255, 0.55),
+      inset 1px 1px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -2px 0 rgba(10, 40, 130, 0.35);
+  }
+  .neu-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.32) 50%, transparent 68%);
+    transform: translateX(-130%);
+    transition: transform 0.75s var(--ease-out);
+  }
+  .neu-primary:hover:not(:disabled)::after {
+    transform: translateX(130%);
+  }
+  .neu-primary:disabled {
+    background: var(--well);
+    color: #7db2ff;
+    box-shadow:
+      inset 2px 2px 5px var(--sh-dark),
+      inset -2px -2px 5px var(--sh-light);
+  }
+  .neu-primary:disabled::after {
+    display: none;
+  }
+
+  /* Shared button motion: lift on hover, sink on press, spring back on release. */
+  .neu-btn {
+    transition:
+      box-shadow 0.22s var(--ease-out),
+      transform 0.32s var(--ease-spring),
+      background 0.22s ease,
+      color 0.22s ease;
+  }
+  .neu-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+  .neu-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.975);
+    transition-duration: 0.08s;
+    box-shadow:
+      inset 3px 3px 8px var(--sh-dark),
+      inset -3px -3px 7px var(--sh-light);
+  }
+  .neu-primary.neu-btn:active:not(:disabled) {
+    box-shadow:
+      inset 3px 3px 9px rgba(4, 14, 60, 0.6),
+      inset -2px -2px 6px rgba(140, 185, 255, 0.22);
+  }
+
+  /* Loading skeleton. */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: rgba(130, 170, 255, 0.1);
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(180, 210, 255, 0.16), transparent);
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  /* Checkmark that draws itself. */
+  .draw-circle {
+    stroke-dasharray: 170;
+    stroke-dashoffset: 170;
+    animation: draw 0.7s var(--ease-out) 0.15s forwards;
+  }
+  .draw-check {
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: draw 0.45s var(--ease-out) 0.7s forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .neu-btn:hover:not(:disabled) {
+    transform: none;
+  }
+  .draw-circle,
+  .draw-check {
+    stroke-dashoffset: 0;
+  }
+}
