@@ -14,6 +14,7 @@
     "contracts:build": "forge build",
     "contracts:test": "forge test",
     "build": "tsc --noEmit && vite build",
+    "build:web": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"

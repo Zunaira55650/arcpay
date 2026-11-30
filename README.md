@@ -43,6 +43,7 @@ bun run dev        # or: npm run dev   (http://localhost:5173)
 | --- | --- |
 | `bun run dev` | Start the dev server on port 5173. |
 | `bun run build` | Typecheck, then build the production bundle into `dist/`. |
+| `bun run build:web` | Build the production web bundle with Vite only. |
 | `bun run preview` | Serve the production build locally (use it to test `/pay` links before deploying). |
 | `bun run test` | Run all unit and render tests once. |
 | `bun run test:watch` | Run tests in watch mode. |
@@ -95,7 +96,7 @@ ArcPay is a static site and deploys to any static host.
 ### Vercel
 
 1. Push the repository to GitHub (`.env` files and `node_modules` are already git-ignored).
-2. In Vercel choose **Add New... > Project**, import the repository and keep the detected **Vite** preset. `vercel.json` already sets the build command (`npm run build`, which type-checks and then builds) and the output directory (`dist`). Vercel installs with Bun automatically because `bun.lock` is committed.
+2. In Vercel choose **Add New... > Project**, import the repository and keep the detected **Vite** preset. `vercel.json` sets the build command to `npm run build:web` (Vite production build) and the output directory to `dist`. The regular `npm run build` script remains available locally and includes the TypeScript check. Vercel installs with Bun automatically because `bun.lock` is committed.
 3. Leave environment variables empty. ArcPay needs none.
 4. Click **Deploy**.
 5. After the first deploy, open these on the production domain: `/`, `/create`, and a payment link created on that domain (direct open and browser refresh on `/pay?...` must both render the request, not a 404).
